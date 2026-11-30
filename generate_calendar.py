@@ -55,13 +55,13 @@ def fold(line):
     return "\r\n".join(parts + [current])
 
 
-def event(day, kind, title, description, stamp):
+def event(day, kind, title, description, stamp, sequence=1):
     return [
         "BEGIN:VEVENT",
         f"UID:bingwu-2026-{kind}-{day:%Y%m%d}@ganzhi.calendar",
         "DTSTAMP:" + stamp,
         "LAST-MODIFIED:" + stamp,
-        "SEQUENCE:1",
+        f"SEQUENCE:{sequence}",
         f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
         f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}",
         "SUMMARY:" + escape(title),
@@ -92,11 +92,6 @@ def main():
     start, end = terms[0][0], terms[-1][0]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     daily, monthly = [], []
-    day = start
-    while day < end:
-        daily.append(event(day, "day", day_ganzhi(day),
-            f"公历：{day.isoformat()}\n日干支：{day_ganzhi(day)}\n按民用日历零点换日，不采用子初（23点）换日。", stamp))
-        day += timedelta(days=1)
     for index, (day, clock, term) in enumerate(terms[:-1]):
         iso = day.isoformat()
         month = GAN[(6 + index) % 10] + ZHI[(2 + index) % 12]
@@ -108,6 +103,12 @@ def main():
             f"本月到下一交节：{following[0]} {following[1]}（北京时间）\n"
             "以十二节划分流月，不按农历初一。全天事件标记交节所在日期，实际从上述时刻起换月。\n"
             "节气来源：寿星天文历 sxtwl 2.0.7。", stamp))
+        # 每日事件为全天事件，交节当天显示交节后的年、月干支。
+        while day < following[0]:
+            day_name = day_ganzhi(day)
+            daily.append(event(day, "day", day_name,
+                f"{year}年\n{month}月\n{day_name}日", stamp, sequence=2))
+            day += timedelta(days=1)
     # 保留旧文件名与事件 UID，已有订阅无需更换网址。
     write_calendar("ganzhi-2026.ics", "干支 · 2026—2030", daily + monthly, "#8E5AC7")
     print(f"已生成 {start} 至 {end - timedelta(days=1)}：{len(daily)} 条每日事件、{len(monthly)} 条流月事件。")
