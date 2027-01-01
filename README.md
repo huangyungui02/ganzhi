@@ -8,9 +8,16 @@
 
 ## 订阅
 
-[添加日历订阅](webcal://huangyungui02.github.io/ganzhi/ganzhi-2026.ics) · [下载 ICS 文件](https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics)
+| 访问地址 | 添加日历订阅 | 下载文件 |
+| --- | --- | --- |
+| Gitee（国内推荐） | [订阅](webcal://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics) | [下载 ICS](https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics) |
+| GitHub | [订阅](webcal://huangyungui02.github.io/ganzhi/ganzhi-2026.ics) | [下载 ICS](https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics) |
 
-也可以复制以下地址，在日历应用中添加订阅：
+也可以复制以下任一地址，在日历应用中添加订阅。国内用户推荐使用 Gitee：
+
+```text
+https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics
+```
 
 ```text
 https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics
