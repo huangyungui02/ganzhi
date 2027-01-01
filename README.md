@@ -4,23 +4,23 @@
 
 每天显示日干支，如「己酉」，打开每日事件可分三行查看年柱、月柱、日柱，以及各柱天干和地支的五行。每个流月的交节当天会额外显示月干支，如「庚寅月」。打开流月事件可查看节气名称、交节时刻和下次换月时间。所有事件均为全天事件，不占用忙碌时间，无内置提醒。
 
-覆盖 **2026 丙午年至 2030 庚戌年**，即公历 **2026 年 2 月 4 日至 2031 年 2 月 3 日**，包含 1826 条日干支和 60 条流月事件。
+日历覆盖生成时的当前干支年及之后两个干支年，共三个完整干支年。每年重新生成并同步，干支年以北京时间立春交节时刻为界。例如乙巳年生成乙巳、丙午、丁未三年的日历。
 
 ## 订阅
 
 | 访问地址 | 添加日历订阅 | 下载文件 |
 | --- | --- | --- |
-| Gitee（国内推荐） | [订阅](webcal://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics) | [下载 ICS](https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics) |
-| GitHub | [订阅](webcal://huangyungui02.github.io/ganzhi/ganzhi-2026.ics) | [下载 ICS](https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics) |
+| Gitee（国内推荐） | [订阅](webcal://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi.ics) | [下载 ICS](https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi.ics) |
+| GitHub | [订阅](webcal://huangyungui02.github.io/ganzhi/ganzhi.ics) | [下载 ICS](https://huangyungui02.github.io/ganzhi/ganzhi.ics) |
 
 也可以复制以下任一地址，在日历应用中添加订阅。国内用户推荐使用 Gitee：
 
 ```text
-https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi-2026.ics
+https://gitee.com/brucehuang02/ganzhi/raw/main/ganzhi.ics
 ```
 
 ```text
-https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics
+https://huangyungui02.github.io/ganzhi/ganzhi.ics
 ```
 
 **iPhone / iPad：** 打开「日历 → 日历 → 添加日历 → 添加订阅日历」，粘贴上述地址。菜单名称可能随系统版本变化。
@@ -28,6 +28,8 @@ https://huangyungui02.github.io/ganzhi/ganzhi-2026.ics
 **Mac：** 打开「日历 → 文件 → 新建日历订阅」，粘贴上述地址。
 
 订阅会随项目更新，刷新时间由日历应用决定。如需离线使用，也可下载 ICS 文件后导入；导入的副本不会自动更新。订阅和导入选择一种即可，避免重复显示。
+
+旧版 `ganzhi-2026.ics` 保留原有内容。已订阅旧地址的用户如需使用每年滚动更新的日历，请改用上方的新地址。
 
 更多设置可参考 [Apple 日历使用说明](https://support.apple.com/zh-cn/guide/iphone/iph3d1110d4/ios)。
 
@@ -51,4 +53,4 @@ python3 -m venv .venv
 .venv/bin/python generate_calendar.py
 ```
 
-输出文件为 `ganzhi-2026.ics`，文件名中的年份表示覆盖范围的起始年份。
+输出文件为 `ganzhi.ics`，按生成时的北京时间确定当前干支年。每次在立春交节后重新生成，将文件提交并推送到 GitHub 和 Gitee，即可更新订阅内容。
