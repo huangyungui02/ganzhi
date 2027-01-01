@@ -6,8 +6,6 @@ import sxtwl
 
 GAN = "甲乙丙丁戊己庚辛壬癸"
 ZHI = "子丑寅卯辰巳午未申酉戌亥"
-GAN_ELEMENTS = dict(zip(GAN, "木木火火土土金金水水"))
-ZHI_ELEMENTS = dict(zip(ZHI, "水土木木土火火土金金土水"))
 BEIJING = timezone(timedelta(hours=8))
 TERM_NAMES = {1: "小寒", 3: "立春", 5: "惊蛰", 7: "清明", 9: "立夏",
               11: "芒种", 13: "小暑", 15: "立秋", 17: "白露", 19: "寒露",
@@ -45,11 +43,6 @@ def day_ganzhi(day):
     # 公历 2000-01-07 为甲子日；逐日连续循环，不随农历月份重置。
     index = (day - date(2000, 1, 7)).days % 60
     return GAN[index % 10] + ZHI[index % 12]
-
-
-def format_pillar(label, ganzhi):
-    stem, branch = ganzhi
-    return f"{label}柱：{ganzhi}（{stem}{GAN_ELEMENTS[stem]}·{branch}{ZHI_ELEMENTS[branch]}）"
 
 
 def escape(value):
@@ -120,12 +113,10 @@ def main():
             "以十二节划分流月，不按农历初一。全天事件标记交节所在日期，实际从上述时刻起换月。\n"
             "节气来源：寿星天文历 sxtwl 2.0.7。", stamp))
         # 每日事件为全天事件，交节当天显示交节后的年、月干支。
-        year_line = format_pillar("年", year)
-        month_line = format_pillar("月", month)
         while day < following[0]:
             day_name = day_ganzhi(day)
-            description = "\n".join((year_line, month_line, format_pillar("日", day_name)))
-            daily.append(event(day, "day", day_name, description, stamp, sequence=3))
+            description = f"{year}年 {month}月 {day_name}日"
+            daily.append(event(day, "day", day_name, description, stamp, sequence=4))
             day += timedelta(days=1)
     write_calendar("ganzhi.ics", "干支", daily + monthly, "#8E5AC7")
     print(f"已生成 {start} 至 {end - timedelta(days=1)}：{len(daily)} 条每日事件、{len(monthly)} 条流月事件。")
