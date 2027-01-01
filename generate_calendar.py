@@ -108,10 +108,7 @@ def main():
         month = GAN[(2 * (year_index % 5) + 2 + index % 12) % 10] + ZHI[(2 + index % 12) % 12]
         following = terms[index + 1]
         monthly.append(event(day, "month", f"{month}月",
-            f"{year}年 · {month}月开始\n节气：{term}\n交节：{iso} {clock}（北京时间，约至分钟）\n"
-            f"本月到下一交节：{following[0]} {following[1]}（北京时间）\n"
-            "以十二节划分流月，不按农历初一。全天事件标记交节所在日期，实际从上述时刻起换月。\n"
-            "节气来源：寿星天文历 sxtwl 2.0.7。", stamp))
+            f"{year}年 {month}月\n节气：{term}\n交节时间：{iso} {clock}", stamp, sequence=2))
         # 每日事件为全天事件，交节当天显示交节后的年、月干支。
         while day < following[0]:
             day_name = day_ganzhi(day)
